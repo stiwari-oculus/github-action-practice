@@ -7,7 +7,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v2
       - name: Validate html file
-        run: test -f indexs.html
+        run: test -f index.html
       - name: Validate CSS file
         run: test -f style.css
       - name: Validate JavaScript file
