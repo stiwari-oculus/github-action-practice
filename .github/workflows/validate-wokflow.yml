@@ -1,0 +1,14 @@
+name: Validate Workflow
+on: push
+jobs:
+  validate-job:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+      - name: Validate html file
+        run: test -f index.html
+      - name: Validate CSS file
+        run: test -f style.css
+      - name: Validate JavaScript file
+        run: test -f script.js
