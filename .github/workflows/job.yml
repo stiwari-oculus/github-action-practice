@@ -1,5 +1,7 @@
 name: Job Workflow
-on: push
+on: workflow_dispatch
+  # push:
+  #   workflow_dispatch:
 jobs:
   validate-html:
     runs-on: windows-latest

@@ -1,0 +1,46 @@
+name: Sequential Workflow
+on: 
+    workflow_run:
+        workflows: ["Second Workflow"]
+        types:
+                - completed
+jobs:
+  validate-html:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Validate html file
+        run: test -f index.html
+
+  validate-css:
+    runs-on: windows-latest
+    needs: validate-html
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Validate CSS file
+        run: test -f style.css
+
+  validate-js:
+    runs-on: windows-latest
+    needs: validate-css
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Validate JavaScript file
+        run: test -f script.js
+
+  validate-jobs:
+    runs-on: windows-latest
+    needs: [validate-html, validate-css, validate-js]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Run sequential jobs
+        run: echo "All validation jobs completed successfully. Proceeding with sequential jobs."
+    

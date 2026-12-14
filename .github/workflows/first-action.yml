@@ -1,5 +1,6 @@
 name: First Workflow
-on: workflow_dispatch
+on: workflow_dispatch 
+# use for manually run
 jobs:
   first-job:
     runs-on: windows-latest
