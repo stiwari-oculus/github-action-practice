@@ -1,0 +1,13 @@
+name: Job 2 Workflow
+on: 
+    workflow_run:
+        workflows: ["Job 1 Workflow"]
+        types:
+        - completed
+jobs:
+  job2:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Sequential Job is running"
+        run: echo "Sequential Job is running after successful completion of Job 1 Workflow"

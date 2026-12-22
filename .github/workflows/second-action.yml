@@ -1,5 +1,5 @@
 name: Second Workflow
-on: push
+on: workflow_dispatch
     # push:
     # workflow_dispatch: (Multiple events can be specified like this)
 jobs:
